@@ -11,618 +11,632 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
-  --navy: #10243c;
-  --navy-light: #193653;
-  --blue: #1768a5;
-  --gold: #e4ad4c;
-  --cream: #f7f8fa;
-  --white: #ffffff;
-  --text: #344255;
-  --muted: #718096;
-  --border: #e7ebf0;
-  --radius: 16px;
-  --shadow: 0 12px 35px rgba(16,36,60,.08);
+  --navy:#10243c;
+  --navy-light:#193653;
+  --blue:#1768a5;
+  --gold:#e4ad4c;
+  --cream:#f5f7fa;
+  --white:#fff;
+  --text:#344255;
+  --muted:#718096;
+  --border:#e5eaf0;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(16,36,60,.07);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  background: var(--white);
-  line-height: 1.7;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:#f5f7fa;
+  line-height:1.7;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+a {text-decoration:none;color:inherit}
+button {font:inherit}
 
 .container {
-  width: min(1160px, 90%);
-  margin: auto;
+  width:min(1120px,91%);
+  margin:auto;
 }
 
-section {
-  padding: 90px 0;
-  scroll-margin-top: 90px;
-}
-
-.section-label {
-  color: var(--blue);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-family: 'Playfair Display', serif;
-  color: var(--navy);
-  font-size: clamp(30px, 4vw, 43px);
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-
-.section-intro {
-  max-width: 760px;
-  color: var(--muted);
-  margin-bottom: 42px;
-}
+/* EN-TÊTE ET NAVIGATION */
 
 header {
-  background: rgba(16,36,60,.97);
-  color: white;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 4px 18px rgba(0,0,0,.12);
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);
 }
 
 .navbar {
-  min-height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
 }
 
 .brand-mark {
-  width: 43px;
-  height: 43px;
-  background: var(--gold);
-  color: var(--navy);
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 800;
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:23px;
+  font-weight:800;
 }
 
 .brand-name {
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 1px;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
 .brand-slogan {
-  color: #d4dfeb;
-  font-size: 10px;
+  font-size:10px;
+  color:#d4dfeb;
 }
 
 nav {
-  display: flex;
-  align-items: center;
-  gap: 23px;
-  flex-wrap: wrap;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:7px;
 }
 
-nav a {
-  font-size: 13px;
-  color: #e5edf5;
-  transition: .2s;
+nav button {
+  background:transparent;
+  border:0;
+  color:#e5edf5;
+  padding:9px 11px;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:12px;
+  transition:.2s;
 }
 
-nav a:hover {
-  color: var(--gold);
+nav button:hover,
+nav button.active {
+  background:rgba(255,255,255,.1);
+  color:var(--gold);
 }
 
-.nav-cta {
-  background: var(--gold);
-  color: var(--navy);
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 800;
+nav button.contact-link {
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:800;
 }
+
+/* AFFICHAGE DES RUBRIQUES */
+
+.page {
+  display:none;
+  min-height:calc(100vh - 160px);
+  padding:55px 0 75px;
+  animation:appear .3s ease;
+}
+
+.page.active {display:block}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(7px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.section-label {
+  color:var(--blue);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:clamp(29px,4vw,40px);
+  line-height:1.2;
+  margin-bottom:17px;
+}
+
+.section-intro {
+  max-width:760px;
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+.page-heading {
+  margin-bottom:32px;
+}
+
+/* ACCUEIL */
 
 .hero {
   background:
-    radial-gradient(circle at 85% 20%, rgba(228,173,76,.18), transparent 28%),
-    linear-gradient(120deg, #10243c, #193e60);
-  color: white;
-  padding: 115px 0 110px;
-  overflow: hidden;
-  position: relative;
+    radial-gradient(circle at 85% 20%,rgba(228,173,76,.18),transparent 28%),
+    linear-gradient(120deg,#10243c,#193e60);
+  color:white;
+  padding:100px 0;
+  border-radius:0 0 25px 25px;
 }
 
-.hero-content {
-  max-width: 800px;
-}
+.hero-content {max-width:800px}
 
 .hero-tag {
-  display: inline-block;
-  color: #f1c778;
-  border: 1px solid rgba(241,199,120,.4);
-  padding: 7px 14px;
-  border-radius: 30px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 25px;
+  display:inline-block;
+  color:#f1c778;
+  border:1px solid rgba(241,199,120,.4);
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:23px;
 }
 
 .hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(40px, 6vw, 68px);
-  line-height: 1.13;
-  margin-bottom: 24px;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(39px,6vw,65px);
+  line-height:1.13;
+  margin-bottom:22px;
 }
 
-.hero h1 span {
-  color: var(--gold);
-}
+.hero h1 span {color:var(--gold)}
 
 .hero p {
-  max-width: 680px;
-  font-size: 17px;
-  color: #d8e3ed;
-  margin-bottom: 34px;
+  max-width:650px;
+  font-size:17px;
+  color:#d8e3ed;
+  margin-bottom:30px;
 }
 
-.hero-buttons {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
+.hero-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
 }
 
 .btn {
-  display: inline-block;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 14px;
-  transition: .2s;
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  border:0;
 }
 
 .btn-primary {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-.btn-primary:hover {
-  background: #f2c36e;
-  transform: translateY(-2px);
+  background:var(--gold);
+  color:var(--navy);
 }
 
 .btn-outline {
-  border: 1px solid rgba(255,255,255,.55);
-  color: white;
+  border:1px solid rgba(255,255,255,.55);
+  color:white;
+  background:transparent;
 }
 
-.btn-outline:hover {
-  background: rgba(255,255,255,.1);
+.home-info {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:35px;
 }
+
+.home-card {
+  background:white;
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.home-card h3 {
+  color:var(--navy);
+  margin-bottom:8px;
+  font-size:17px;
+}
+
+.home-card p {
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* PRÉSENTATION */
 
 .intro-grid {
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  gap: 55px;
-  align-items: center;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:35px;
+  align-items:center;
 }
 
+.intro-text p {margin-bottom:15px}
+
 .intro-card {
-  background: var(--navy);
-  color: white;
-  padding: 35px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background:var(--navy);
+  color:white;
+  padding:30px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
 }
 
 .intro-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  margin-bottom: 15px;
-  color: var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  color:var(--gold);
+  margin-bottom:12px;
 }
 
-.intro-card p {
-  color: #dbe5ef;
-}
+.intro-card p {color:#dbe5ef}
 
-.mission-vision {
-  background: var(--cream);
-}
+/* CARTES GÉNÉRALES */
 
 .two-cards {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 24px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
 }
 
 .info-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 32px;
-  box-shadow: var(--shadow);
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
 }
 
 .card-number {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: #eaf2fa;
-  color: var(--blue);
-  font-weight: 800;
-  margin-bottom: 20px;
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#eaf2fa;
+  color:var(--blue);
+  font-weight:800;
+  margin-bottom:15px;
 }
 
 .info-card h3 {
-  color: var(--navy);
-  font-size: 22px;
-  margin-bottom: 12px;
+  color:var(--navy);
+  font-size:21px;
+  margin-bottom:10px;
 }
 
-.info-card p {
-  color: var(--muted);
-}
+.info-card p {color:var(--muted)}
+
+/* VALEURS */
 
 .values-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
 }
 
 .value-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 27px;
-  transition: .25s;
-  background: white;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:23px;
+  transition:.2s;
 }
 
 .value-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow);
-  border-color: #cbdced;
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
 }
 
 .value-icon {
-  font-size: 25px;
-  margin-bottom: 14px;
+  font-size:23px;
+  margin-bottom:9px;
+  color:var(--gold);
 }
 
 .value-card h3 {
-  color: var(--navy);
-  font-size: 18px;
-  margin-bottom: 8px;
+  color:var(--navy);
+  font-size:17px;
+  margin-bottom:7px;
 }
 
 .value-card p {
-  color: var(--muted);
-  font-size: 14px;
+  color:var(--muted);
+  font-size:13px;
 }
 
-.objectives {
-  background: var(--cream);
-}
+/* OBJECTIFS */
 
 .objective-list {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
 }
 
 .objective {
-  display: flex;
-  gap: 17px;
-  padding: 22px;
-  background: white;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:18px;
+  background:white;
+  border-radius:11px;
+  border:1px solid var(--border);
 }
 
 .objective-number {
-  min-width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  background: var(--navy);
-  color: var(--gold);
-  font-weight: 800;
-  border-radius: 10px;
+  min-width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:var(--gold);
+  font-weight:800;
+  border-radius:9px;
 }
 
-.objective p {
-  font-size: 14px;
-  color: var(--text);
-}
+.objective p {font-size:13px}
+
+/* PUBLIC BÉNÉFICIAIRE */
 
 .public-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 16px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
 }
 
 .public-card {
-  padding: 25px 20px;
-  border-radius: 13px;
-  background: var(--cream);
-  border-bottom: 3px solid var(--gold);
+  padding:22px 18px;
+  border-radius:13px;
+  background:white;
+  border:1px solid var(--border);
+  border-bottom:3px solid var(--gold);
 }
 
 .public-card h3 {
-  color: var(--navy);
-  margin-bottom: 10px;
-  font-size: 17px;
+  color:var(--navy);
+  margin-bottom:9px;
+  font-size:16px;
 }
 
 .public-card p {
-  color: var(--muted);
-  font-size: 13px;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .protection-note {
-  margin-top: 25px;
-  padding: 18px 22px;
-  background: #edf4fa;
-  border-left: 4px solid var(--blue);
-  border-radius: 8px;
-  font-size: 14px;
+  margin-top:20px;
+  padding:16px 20px;
+  background:#edf4fa;
+  border-left:4px solid var(--blue);
+  border-radius:8px;
+  font-size:13px;
 }
 
-.programs {
-  background: var(--navy);
-  color: white;
-}
+/* PROGRAMMES */
 
-.programs .section-title {
-  color: white;
-}
-
-.programs .section-intro {
-  color: #c6d5e4;
-}
-
-.program-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 20px;
+.programs-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
 }
 
 .program-card {
-  background: #193653;
-  border: 1px solid rgba(255,255,255,.1);
-  padding: 30px;
-  border-radius: var(--radius);
-}
-
-.program-card:last-child {
-  grid-column: 1 / -1;
+  background:var(--navy);
+  color:white;
+  padding:24px;
+  border-radius:var(--radius);
 }
 
 .program-card h3 {
-  color: var(--gold);
-  font-size: 21px;
-  margin-bottom: 18px;
+  color:var(--gold);
+  font-size:19px;
+  margin-bottom:12px;
 }
 
-.program-card ul {
-  list-style: none;
-}
+.program-card ul {list-style:none}
 
 .program-card li {
-  color: #d5e1ed;
-  padding: 8px 0 8px 22px;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  font-size: 14px;
-  position: relative;
+  color:#d5e1ed;
+  padding:7px 0 7px 18px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  font-size:13px;
+  position:relative;
 }
 
 .program-card li:before {
-  content: "•";
-  color: var(--gold);
-  position: absolute;
-  left: 4px;
-  font-weight: 800;
+  content:"•";
+  color:var(--gold);
+  position:absolute;
+  left:3px;
 }
 
-.ambition {
-  background: var(--cream);
-}
+/* AMBITION ET PRINCIPES */
 
 .ambition-box {
-  background: white;
-  padding: 35px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  background:white;
+  padding:28px;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
 }
 
-.ambition-box p + p {
-  margin-top: 16px;
-}
+.ambition-box p {margin-bottom:13px}
 
 .principles-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
 }
 
 .principle {
-  padding: 23px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
+  background:white;
+  padding:21px;
+  border:1px solid var(--border);
+  border-radius:13px;
 }
 
 .principle h3 {
-  color: var(--navy);
-  margin-bottom: 8px;
-  font-size: 17px;
+  color:var(--navy);
+  margin-bottom:7px;
+  font-size:16px;
 }
 
 .principle p {
-  color: var(--muted);
-  font-size: 14px;
+  color:var(--muted);
+  font-size:13px;
 }
 
-.commitment {
-  background: linear-gradient(120deg, #10243c, #1b4669);
-  color: white;
-  text-align: center;
+/* ENGAGEMENT : CONTRASTE CORRIGÉ */
+
+.commitment-panel {
+  background:linear-gradient(130deg,#10243c,#193e60);
+  color:white;
+  padding:42px;
+  border-radius:20px;
+  box-shadow:var(--shadow);
 }
 
-.commitment .section-title {
-  color: white;
+.commitment-panel .section-label {color:var(--gold)}
+
+.commitment-panel .section-title {
+  color:white;
+  max-width:760px;
 }
 
-.commitment p {
-  max-width: 820px;
-  margin: 0 auto 18px;
-  color: #d5e1ed;
+.commitment-panel p {
+  color:#edf3f8;
+  max-width:850px;
+  margin-bottom:15px;
 }
 
 .conclusion {
-  background: white;
-  padding: 40px;
-  border-radius: var(--radius);
-  border: 1px solid rgba(255,255,255,.18);
-  max-width: 850px;
-  margin: 35px auto 0;
+  background:#244563;
+  color:white;
+  padding:28px;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.2);
+  margin-top:25px;
 }
 
-.conclusion strong {
-  color: var(--gold);
+.conclusion p {
+  color:#fff;
+  margin-bottom:12px;
 }
+
+.conclusion strong {color:#ffd17c}
+
+/* CONTACT */
+
+.contact-panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:35px;
+  max-width:750px;
+  box-shadow:var(--shadow);
+}
+
+.contact-panel h3 {
+  color:var(--navy);
+  font-size:21px;
+  margin-bottom:10px;
+}
+
+.contact-panel p {
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.email-link {
+  display:inline-block;
+  background:var(--navy);
+  color:white;
+  padding:13px 20px;
+  border-radius:9px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.email-link:hover {background:var(--blue)}
+
+/* PIED DE PAGE */
 
 footer {
-  background: #0b1a2b;
-  color: #d5e1ed;
-  padding: 55px 0 25px;
-}
-
-.footer-content {
-  display: grid;
-  grid-template-columns: 1.3fr .7fr;
-  gap: 40px;
-  padding-bottom: 35px;
-}
-
-footer h3 {
-  color: white;
-  margin-bottom: 14px;
+  background:#0b1a2b;
+  color:#d5e1ed;
+  padding:25px 0;
+  text-align:center;
 }
 
 footer p {
-  font-size: 14px;
-  color: #aebdcb;
+  font-size:12px;
+  color:#aebdcb;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-top: 15px;
-}
+/* RESPONSIVE */
 
-.footer-links a {
-  font-size: 13px;
-  color: #c9d6e3;
-}
-
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,.12);
-  padding-top: 20px;
-  text-align: center;
-  font-size: 12px;
-  color: #8799aa;
-}
-
-@media(max-width:850px) {
+@media(max-width:900px) {
   .navbar {
-    padding: 15px 0;
-    align-items: flex-start;
-    flex-direction: column;
+    padding:14px 0;
+    align-items:flex-start;
+    flex-direction:column;
   }
 
-  nav {
-    gap: 12px 18px;
-  }
+  nav {justify-content:flex-start}
 
-  .intro-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .values-grid,
-  .principles-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .public-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
+  .public-grid {grid-template-columns:repeat(2,1fr)}
 }
 
-@media(max-width:600px) {
-  section {
-    padding: 65px 0;
-  }
+@media(max-width:650px) {
+  .page {padding:38px 0 55px}
+  .hero {padding:70px 0}
+  .hero h1 {font-size:39px}
 
-  .hero {
-    padding: 85px 0;
-  }
-
+  .intro-grid,
   .two-cards,
-  .objective-list,
-  .program-grid,
   .values-grid,
+  .objective-list,
+  .programs-grid,
   .principles-grid,
-  .public-grid,
-  .footer-content {
-    grid-template-columns: 1fr;
+  .home-info {
+    grid-template-columns:1fr;
   }
 
-  .program-card:last-child {
-    grid-column: auto;
+  .public-grid {grid-template-columns:1fr 1fr}
+
+  .commitment-panel {padding:25px}
+
+  nav {gap:5px}
+
+  nav button {
+    font-size:11px;
+    padding:8px 9px;
   }
 
-  nav {
-    gap: 10px 15px;
-  }
+  .brand-slogan {font-size:9px}
+}
 
-  nav a {
-    font-size: 12px;
-  }
-
-  .intro-card,
-  .info-card,
-  .ambition-box {
-    padding: 25px;
-  }
+@media(max-width:390px) {
+  .public-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -631,7 +645,7 @@ footer p {
 
 <header>
   <div class="container navbar">
-    <a href="#accueil" class="brand">
+    <a href="#" class="brand" onclick="showPage('accueil');return false;">
       <div class="brand-mark">H</div>
       <div>
         <div class="brand-name">HORIZON JEUNESSE</div>
@@ -640,162 +654,130 @@ footer p {
     </a>
 
     <nav aria-label="Navigation principale">
-      <a href="#accueil">Accueil</a>
-      <a href="#presentation">Présentation</a>
-      <a href="#mission">Mission & vision</a>
-      <a href="#valeurs">Valeurs</a>
-      <a href="#programmes">Programmes</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+      <button class="active" data-page="accueil">Accueil</button>
+      <button data-page="presentation">Présentation</button>
+      <button data-page="mission">Mission & vision</button>
+      <button data-page="valeurs">Valeurs</button>
+      <button data-page="objectifs">Objectifs</button>
+      <button data-page="public">Public</button>
+      <button data-page="programmes">Programmes</button>
+      <button data-page="ambition">Notre ambition</button>
+      <button data-page="engagement">Engagement</button>
+      <button class="contact-link" data-page="contact">Contact</button>
     </nav>
   </div>
 </header>
 
 <main>
 
-<section class="hero" id="accueil">
-  <div class="container hero-content">
-    <span class="hero-tag">Organisation à but non lucratif en cours de création</span>
+<!-- ACCUEIL -->
+<section class="page active" id="accueil">
+  <div class="hero">
+    <div class="container hero-content">
+      <span class="hero-tag">Organisation à but non lucratif en cours de création</span>
+      <h1>La jeunesse d'aujourd'hui, <span>l'avenir de demain.</span></h1>
+      <p>Contribuer à l'épanouissement, à la formation et à l'engagement de la jeunesse haïtienne.</p>
 
-    <h1>La jeunesse d'aujourd'hui, <span>l'avenir de demain.</span></h1>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="showPage('presentation')">Découvrir Horizon Jeunesse</button>
+        <button class="btn btn-outline" onclick="showPage('programmes')">Nos domaines d'intervention</button>
+      </div>
+    </div>
+  </div>
 
-    <p>
-      Contribuer à l'épanouissement, à la formation et à l'engagement
-      de la jeunesse haïtienne.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#presentation" class="btn btn-primary">Découvrir Horizon Jeunesse</a>
-      <a href="#programmes" class="btn btn-outline">Nos domaines d'intervention</a>
+  <div class="container">
+    <div class="home-info">
+      <article class="home-card">
+        <h3>Notre mission</h3>
+        <p>Informer, éduquer, former, accompagner et mobiliser les jeunes.</p>
+      </article>
+      <article class="home-card">
+        <h3>Notre vision</h3>
+        <p>Contribuer à l'émergence d'une jeunesse instruite, consciente, responsable et engagée.</p>
+      </article>
+      <article class="home-card">
+        <h3>Nos valeurs</h3>
+        <p>Excellence, intégrité, solidarité, responsabilité, innovation et engagement.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="presentation">
+<!-- PRÉSENTATION -->
+<section class="page" id="presentation">
   <div class="container intro-grid">
-    <div>
+    <div class="intro-text">
       <div class="section-label">Qui sommes-nous ?</div>
       <h2 class="section-title">Présentation générale</h2>
 
-      <p>
-        Horizon Jeunesse est une organisation à but non lucratif en cours
-        de création, qui ambitionne de contribuer à l'épanouissement,
-        à la formation et à l'engagement de la jeunesse haïtienne.
-      </p>
-      <br>
-      <p>
-        Elle se donne pour vocation de créer des espaces d'apprentissage,
-        de réflexion, de découverte, de collaboration et d'action permettant
-        aux jeunes de développer leurs connaissances, leurs compétences
-        et leur potentiel.
-      </p>
-      <br>
-      <p>
-        À travers des initiatives éducatives, culturelles, technologiques,
-        sociales et citoyennes, Horizon Jeunesse entend rapprocher les jeunes
-        des connaissances, des opportunités et des personnes susceptibles
-        de contribuer à leur développement.
-      </p>
+      <p>Horizon Jeunesse est une organisation à but non lucratif en cours de création, qui ambitionne de contribuer à l'épanouissement, à la formation et à l'engagement de la jeunesse haïtienne.</p>
+
+      <p>Elle se donne pour vocation de créer des espaces d'apprentissage, de réflexion, de découverte, de collaboration et d'action permettant aux jeunes de développer leurs connaissances, leurs compétences et leur potentiel.</p>
+
+      <p>À travers des initiatives éducatives, culturelles, technologiques, sociales et citoyennes, Horizon Jeunesse entend rapprocher les jeunes des connaissances, des opportunités et des personnes susceptibles de contribuer à leur développement.</p>
     </div>
 
     <div class="intro-card">
       <h3>Notre ambition</h3>
-      <p>
-        L'organisation aspire à construire un réseau national de jeunes
-        engagés, ouvert à la collaboration avec des institutions,
-        des organisations et des partenaires internationaux.
-      </p>
+      <p>L'organisation aspire à construire un réseau national de jeunes engagés, ouvert à la collaboration avec des institutions, des organisations et des partenaires internationaux.</p>
     </div>
   </div>
 </section>
 
-<section class="mission-vision" id="mission">
+<!-- MISSION ET VISION -->
+<section class="page" id="mission">
   <div class="container">
-    <div class="section-label">Notre raison d'être</div>
-    <h2 class="section-title">Mission et vision</h2>
+    <div class="page-heading">
+      <div class="section-label">Notre raison d'être</div>
+      <h2 class="section-title">Mission et vision</h2>
+    </div>
 
     <div class="two-cards">
       <article class="info-card">
         <div class="card-number">01</div>
         <h3>Notre mission</h3>
-        <p>
-          Horizon Jeunesse a pour mission d'informer, d'éduquer, de former,
-          d'accompagner et de mobiliser les jeunes à travers des initiatives
-          éducatives, culturelles, technologiques, sociales et citoyennes.
-          <br><br>
-          L'organisation vise à faciliter l'accès aux connaissances,
-                   aux opportunités et aux expériences enrichissantes,
-          tout en encourageant le leadership, l'innovation, la solidarité
-          et l'engagement communautaire.
-        </p>
+        <p>Horizon Jeunesse a pour mission d'informer, d'éduquer, de former, d'accompagner et de mobiliser les jeunes à travers des initiatives éducatives, culturelles, technologiques, sociales et citoyennes.</p>
+        <br>
+        <p>L'organisation vise à faciliter l'accès aux connaissances, aux opportunités et aux expériences enrichissantes, tout en encourageant le leadership, l'innovation, la solidarité et l'engagement communautaire.</p>
       </article>
 
       <article class="info-card">
         <div class="card-number">02</div>
         <h3>Notre vision</h3>
-        <p>
-          Contribuer à l'émergence d'une jeunesse haïtienne instruite,
-          consciente, responsable, innovante et engagée, capable de participer
-          activement à la transformation de sa communauté et au développement
-          durable de son pays.
-        </p>
+        <p>Contribuer à l'émergence d'une jeunesse haïtienne instruite, consciente, responsable, innovante et engagée, capable de participer activement à la transformation de sa communauté et au développement durable de son pays.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section id="valeurs">
+<!-- VALEURS -->
+<section class="page" id="valeurs">
   <div class="container">
-    <div class="section-label">Ce qui nous guide</div>
-    <h2 class="section-title">Nos valeurs fondamentales</h2>
-    <p class="section-intro">
-      Horizon Jeunesse fonde son action sur six valeurs essentielles.
-    </p>
+    <div class="page-heading">
+      <div class="section-label">Ce qui nous guide</div>
+      <h2 class="section-title">Nos valeurs fondamentales</h2>
+      <p class="section-intro">Horizon Jeunesse fonde son action sur six valeurs essentielles.</p>
+    </div>
 
     <div class="values-grid">
-      <article class="value-card">
-        <div class="value-icon">✦</div>
-        <h3>Excellence</h3>
-        <p>Rechercher la qualité, encourager le dépassement de soi et promouvoir une culture de l'apprentissage continu.</p>
-      </article>
-
-      <article class="value-card">
-        <div class="value-icon">◆</div>
-        <h3>Intégrité</h3>
-        <p>Agir avec honnêteté, transparence, respect des engagements et sens de l'éthique.</p>
-      </article>
-
-      <article class="value-card">
-        <div class="value-icon">♡</div>
-        <h3>Solidarité</h3>
-        <p>Favoriser l'entraide, la collaboration, l'inclusion et le soutien mutuel entre les jeunes.</p>
-      </article>
-
-      <article class="value-card">
-        <div class="value-icon">◎</div>
-        <h3>Responsabilité</h3>
-        <p>Encourager chaque jeune à assumer ses engagements et à comprendre son rôle dans la société.</p>
-      </article>
-
-      <article class="value-card">
-        <div class="value-icon">✧</div>
-        <h3>Innovation</h3>
-        <p>Stimuler la créativité, l'esprit critique et la recherche de solutions nouvelles aux problèmes de la communauté.</p>
-      </article>
-
-      <article class="value-card">
-        <div class="value-icon">➜</div>
-        <h3>Engagement</h3>
-        <p>Encourager la participation active et les initiatives concrètes en faveur du développement de la société.</p>
-      </article>
+      <article class="value-card"><div class="value-icon">✦</div><h3>Excellence</h3><p>Rechercher la qualité, encourager le dépassement de soi et promouvoir une culture de l'apprentissage continu.</p></article>
+      <article class="value-card"><div class="value-icon">◆</div><h3>Intégrité</h3><p>Agir avec honnêteté, transparence, respect des engagements et sens de l'éthique.</p></article>
+      <article class="value-card"><div class="value-icon">♡</div><h3>Solidarité</h3><p>Favoriser l'entraide, la collaboration, l'inclusion et le soutien mutuel entre les jeunes.</p></article>
+      <article class="value-card"><div class="value-icon">◎</div><h3>Responsabilité</h3><p>Encourager chaque jeune à assumer ses engagements et à comprendre son rôle dans la société.</p></article>
+      <article class="value-card"><div class="value-icon">✧</div><h3>Innovation</h3><p>Stimuler la créativité, l'esprit critique et la recherche de solutions nouvelles aux problèmes de la communauté.</p></article>
+      <article class="value-card"><div class="value-icon">➜</div><h3>Engagement</h3><p>Encourager la participation active et les initiatives concrètes en faveur du développement de la société.</p></article>
     </div>
   </div>
 </section>
 
-<section class="objectives" id="objectifs">
+<!-- OBJECTIFS -->
+<section class="page" id="objectifs">
   <div class="container">
-    <div class="section-label">Notre direction</div>
-    <h2 class="section-title">Nos objectifs généraux</h2>
-    <p class="section-intro">Horizon Jeunesse poursuit les objectifs suivants :</p>
+    <div class="page-heading">
+      <div class="section-label">Notre direction</div>
+      <h2 class="section-title">Nos objectifs généraux</h2>
+      <p class="section-intro">Horizon Jeunesse poursuit les objectifs suivants :</p>
+    </div>
 
     <div class="objective-list">
       <div class="objective"><span class="objective-number">1</span><p>Promouvoir l'éducation et encourager la réussite académique.</p></div>
@@ -809,56 +791,36 @@ footer p {
   </div>
 </section>
 
-<section id="public">
+<!-- PUBLIC BÉNÉFICIAIRE -->
+<section class="page" id="public">
   <div class="container">
-    <div class="section-label">À qui nous nous adressons</div>
-    <h2 class="section-title">Public bénéficiaire</h2>
-
-    <p class="section-intro">
-      Horizon Jeunesse s'adresse aux jeunes de toutes les catégories sociales
-      et de tous les horizons, sans discrimination fondée notamment sur le sexe,
-      l'origine, la situation économique ou le niveau d'études.
-    </p>
+    <div class="page-heading">
+      <div class="section-label">À qui nous nous adressons</div>
+      <h2 class="section-title">Public bénéficiaire</h2>
+      <p class="section-intro">Horizon Jeunesse s'adresse aux jeunes de toutes les catégories sociales et de tous les horizons, sans discrimination fondée notamment sur le sexe, l'origine, la situation économique ou le niveau d'études.</p>
+    </div>
 
     <div class="public-grid">
-      <article class="public-card">
-        <h3>Les adolescents</h3>
-        <p>À travers des activités éducatives, culturelles et d'orientation.</p>
-      </article>
-
-      <article class="public-card">
-        <h3>Les élèves et étudiants</h3>
-        <p>À travers des formations, des conférences, des visites et des opportunités académiques.</p>
-      </article>
-
-      <article class="public-card">
-        <h3>Les jeunes adultes</h3>
-        <p>À travers le développement professionnel, le leadership et l'entrepreneuriat.</p>
-      </article>
-
-      <article class="public-card">
-        <h3>Les jeunes professionnels et entrepreneurs</h3>
-        <p>À travers le mentorat, le partage d'expérience et la collaboration.</p>
-      </article>
+      <article class="public-card"><h3>Les adolescents</h3><p>À travers des activités éducatives, culturelles et d'orientation.</p></article>
+      <article class="public-card"><h3>Les élèves et étudiants</h3><p>À travers des formations, des conférences, des visites et des opportunités académiques.</p></article>
+      <article class="public-card"><h3>Les jeunes adultes</h3><p>À travers le développement professionnel, le leadership et l'entrepreneuriat.</p></article>
+      <article class="public-card"><h3>Les jeunes professionnels et entrepreneurs</h3><p>À travers le mentorat, le partage d'expérience et la collaboration.</p></article>
     </div>
 
-    <div class="protection-note">
-      Les activités seront adaptées aux besoins, aux capacités et aux tranches
-      d'âge des participants, avec des mesures appropriées de protection des mineurs.
-    </div>
+    <div class="protection-note">Les activités seront adaptées aux besoins, aux capacités et aux tranches d'âge des participants, avec des mesures appropriées de protection des mineurs.</div>
   </div>
 </section>
 
-<section class="programs" id="programmes">
+<!-- PROGRAMMES -->
+<section class="page" id="programmes">
   <div class="container">
-    <div class="section-label">Nos interventions</div>
-    <h2 class="section-title">Nos cinq programmes</h2>
-    <p class="section-intro">
-      Les interventions de Horizon Jeunesse seront organisées autour
-      de cinq programmes complémentaires.
-    </p>
+    <div class="page-heading">
+      <div class="section-label">Nos interventions</div>
+      <h2 class="section-title">Nos cinq programmes</h2>
+      <p class="section-intro">Les interventions de Horizon Jeunesse seront organisées autour de cinq programmes complémentaires.</p>
+    </div>
 
-    <div class="program-grid">
+    <div class="programs-grid">
       <article class="program-card">
         <h3>01. Horizon Éducation</h3>
         <ul>
@@ -917,148 +879,128 @@ footer p {
   </div>
 </section>
 
-<section class="ambition" id="ambition">
+<!-- AMBITION -->
+<section class="page" id="ambition">
   <div class="container">
-    <div class="section-label">Notre portée</div>
-    <h2 class="section-title">Champ géographique et ambition</h2>
+    <div class="page-heading">
+      <div class="section-label">Notre portée</div>
+      <h2 class="section-title">Champ géographique et ambition</h2>
+    </div>
 
     <div class="ambition-box">
-      <p>
-        Horizon Jeunesse ambitionne d'intervenir sur l'ensemble du territoire haïtien.
-      </p>
+      <p>Horizon Jeunesse ambitionne d'intervenir sur l'ensemble du territoire haïtien.</p>
+      <p>Son développement reposera sur la création progressive de réseaux, de représentations ou de structures locales permettant de rapprocher ses activités des jeunes dans les différents départements du pays.</p>
+      <p>À long terme, l'organisation souhaite développer des relations de coopération avec des institutions, des universités, des fondations, des organisations non gouvernementales et des partenaires internationaux.</p>
+      <p>Elle ambitionne ainsi de devenir un espace de référence pour l'information, la formation, les opportunités et l'engagement de la jeunesse.</p>
+    </div>
 
-      <p>
-        Son développement reposera sur la création progressive de réseaux,
-        de représentations ou de structures locales permettant de rapprocher
-        ses activités des jeunes dans les différents départements du pays.
-      </p>
+    <div style="margin-top:35px">
+      <div class="section-label">Notre manière d'agir</div>
+      <h2 class="section-title">Nos principes d'action</h2>
+      <p class="section-intro">Dans la réalisation de sa mission, Horizon Jeunesse entend privilégier :</p>
 
-      <p>
-        À long terme, l'organisation souhaite développer des relations de coopération
-        avec des institutions, des universités, des fondations, des organisations
-        non gouvernementales et des partenaires internationaux.
-      </p>
-
-      <p>
-        Elle ambitionne ainsi de devenir un espace de référence pour l'information,
-        la formation, les opportunités et l'engagement de la jeunesse.
-      </p>
+      <div class="principles-grid">
+        <article class="principle"><h3>Accessibilité</h3><p>Rendre ses activités accessibles au plus grand nombre.</p></article>
+        <article class="principle"><h3>Inclusion</h3><p>Donner une place aux jeunes de différents milieux.</p></article>
+        <article class="principle"><h3>Collaboration</h3><p>Travailler avec les établissements, les institutions et les acteurs de la société.</p></article>
+        <article class="principle"><h3>Transparence</h3><p>Assurer une gestion responsable de ses ressources.</p></article>
+        <article class="principle"><h3>Continuité</h3><p>Privilégier des initiatives durables plutôt que des actions ponctuelles sans suivi.</p></article>
+        <article class="principle"><h3>Impact</h3><p>Évaluer les résultats de ses activités et chercher constamment à les améliorer.</p></article>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="principes">
+<!-- ENGAGEMENT -->
+<section class="page" id="engagement">
   <div class="container">
-    <div class="section-label">Notre manière d'agir</div>
-    <h2 class="section-title">Nos principes d'action</h2>
-    <p class="section-intro">
-      Dans la réalisation de sa mission, Horizon Jeunesse entend privilégier :
-    </p>
+    <div class="commitment-panel">
+      <div class="section-label">Notre engagement</div>
+      <h2 class="section-title">Une jeunesse force de proposition, de réflexion et d'action.</h2>
 
-    <div class="principles-grid">
-      <article class="principle">
-        <h3>Accessibilité</h3>
-        <p>Rendre ses activités accessibles au plus grand nombre.</p>
-      </article>
+      <p>Horizon Jeunesse considère que le développement d'un pays repose notamment sur la qualité de l'éducation, la capacité d'innovation, le sens des responsabilités et la participation de sa population.</p>
 
-      <article class="principle">
-        <h3>Inclusion</h3>
-        <p>Donner une place aux jeunes de différents milieux.</p>
-      </article>
+      <p>À travers ses actions, l'organisation souhaite contribuer à faire de la jeunesse une force de proposition, de réflexion et d'action.</p>
 
-      <article class="principle">
-        <h3>Collaboration</h3>
-        <p>Travailler avec les établissements, les institutions et les acteurs de la société.</p>
-      </article>
+      <p>Elle entend offrir aux jeunes non seulement des possibilités d'apprendre, mais également des occasions de participer, de prendre des initiatives et de contribuer à la construction d'une société meilleure.</p>
 
-      <article class="principle">
-        <h3>Transparence</h3>
-        <p>Assurer une gestion responsable de ses ressources.</p>
-      </article>
+      <div class="conclusion">
+        <p>Horizon Jeunesse ne veut pas être simplement un espace de rassemblement de jeunes, mais une organisation qui transforme les connaissances en compétences, les compétences en initiatives et les initiatives en résultats concrets.</p>
 
-      <article class="principle">
-        <h3>Continuité</h3>
-        <p>Privilégier des initiatives durables plutôt que des actions ponctuelles sans suivi.</p>
-      </article>
+        <p>Sa conviction fondamentale est que chaque jeune possède un potentiel qui mérite d'être découvert, développé et valorisé.</p>
 
-      <article class="principle">
-        <h3>Impact</h3>
-        <p>Évaluer les résultats de ses activités et chercher constamment à les améliorer.</p>
-      </article>
+        <strong>La jeunesse d'aujourd'hui, l'avenir de demain.</strong>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="commitment" id="engagement">
+<!-- CONTACT -->
+<section class="page" id="contact">
   <div class="container">
-    <div class="section-label">Notre engagement</div>
-    <h2 class="section-title">Une jeunesse force de proposition, de réflexion et d'action.</h2>
+    <div class="page-heading">
+      <div class="section-label">Entrer en contact</div>
+      <h2 class="section-title">Contactez Horizon Jeunesse</h2>
+      <p class="section-intro">Pour toute information ou demande de collaboration, vous pouvez nous écrire à l'adresse suivante.</p>
+    </div>
 
-    <p>
-      Horizon Jeunesse considère que le développement d'un pays repose notamment
-      sur la qualité de l'éducation, la capacité d'innovation, le sens des responsabilités
-      et la participation de sa population.
-    </p>
-
-    <p>
-      À travers ses actions, l'organisation souhaite contribuer à faire de la jeunesse
-      une force de proposition, de réflexion et d'action.
-    </p>
-
-    <p>
-      Elle entend offrir aux jeunes non seulement des possibilités d'apprendre,
-      mais également des occasions de participer, de prendre des initiatives
-      et de contribuer à la construction d'une société meilleure.
-    </p>
-
-    <div class="conclusion">
-      <p>
-        Horizon Jeunesse ne veut pas être simplement un espace de rassemblement
-        de jeunes, mais une organisation qui transforme les connaissances en
-        compétences, les compétences en initiatives et les initiatives en résultats concrets.
-      </p>
-      <br>
-      <p>
-        Sa conviction fondamentale est que chaque jeune possède un potentiel
-        qui mérite d'être découvert, développé et valorisé.
-      </p>
-      <br>
-      <strong>La jeunesse d'aujourd'hui, l'avenir de demain.</strong>
+    <div class="contact-panel">
+      <h3>Adresse électronique</h3>
+      <p>Horizon Jeunesse est ouverte aux échanges et aux collaborations avec les jeunes, les institutions, les organisations et les partenaires intéressés par sa mission.</p>
+      <a class="email-link" href="mailto:horizonjeunesse216@gmail.com">horizonjeunesse216@gmail.com</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer id="contact">
+<footer>
   <div class="container">
-    <div class="footer-content">
-      <div>
-        <h3>HORIZON JEUNESSE</h3>
-        <p>La jeunesse d'aujourd'hui, l'avenir de demain.</p>
-        <p style="margin-top:12px;">
-          Organisation à but non lucratif en cours de création.
-        </p>
-      </div>
-
-      <div>
-        <h3>Navigation</h3>
-        <div class="footer-links">
-          <a href="#presentation">Présentation</a>
-          <a href="#mission">Mission et vision</a>
-          <a href="#valeurs">Valeurs</a>
-          <a href="#objectifs">Objectifs</a>
-          <a href="#programmes">Programmes</a>
-          <a href="#principes">Principes d'action</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      HORIZON JEUNESSE — La jeunesse d'aujourd'hui, l'avenir de demain.
-    </div>
+    <p><strong>HORIZON JEUNESSE</strong></p>
+    <p>La jeunesse d'aujourd'hui, l'avenir de demain.</p>
+    <p style="margin-top:8px">Organisation à but non lucratif en cours de création.</p>
   </div>
 </footer>
+
+<script>
+function showPage(pageId) {
+  const pages = document.querySelectorAll('.page');
+  const buttons = document.querySelectorAll('nav button');
+
+  pages.forEach(page => {
+    page.classList.remove('active');
+  });
+
+  buttons.forEach(button => {
+    button.classList.remove('active');
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add('active');
+  }
+
+  const selectedButton = document.querySelector(
+    'nav button[data-page="' + pageId + '"]'
+  );
+
+  if (selectedButton) {
+    selectedButton.classList.add('active');
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+document.querySelectorAll('nav button[data-page]').forEach(button => {
+  button.addEventListener('click', () => {
+    showPage(button.dataset.page);
+  });
+});
+</script>
 
 </body>
 </html>
